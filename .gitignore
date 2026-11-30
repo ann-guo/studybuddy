@@ -1,0 +1,16 @@
+
+data/
+chroma_db/
+
+eval/answers_for_grading.csv
+eval/answers_for_grading*.csv
+eval/grading_*.csv
+
+# Local environment
+.venv/
+__pycache__/
+.env
+
+# Mac and spreadsheet files
+.DS_Store
+*.numbers

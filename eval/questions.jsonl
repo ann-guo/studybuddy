@@ -1,0 +1,40 @@
+{"question": "what is a DFA", "pages": [35], "type": "text"}
+{"question": "what is the formal definition of a nondeterministic finite automaton", "pages": [53], "type": "math"}
+{"question": "does every NFA have an equivalent DFA", "pages": [55], "type": "text"}
+{"question": "what is the formal description of the NFA N1 in Example 1.38", "pages": [54], "type": "math"}
+{"question": "how is a DFA different from an NFA", "pages": [48], "type": "text"}
+{"question": "what is a GNFA and why is it used", "pages": [70], "type": "text"}
+{"question": "how do you decide whether a DFA accepts any strings at all", "pages": [196], "type": "text"}
+{"question": "what is the type of the transition function of a finite automaton", "pages": [35], "type": "math"}
+{"question": "what is the type of the transition function of an NFA", "pages": [53], "type": "math"}
+{"question": "in Example 1.38, what is the transition from state q2 on input 0", "pages": [54], "type": "math"}
+{"question": "in Example 1.38, what is the transition from state q1 on input 1", "pages": [54], "type": "math"}
+{"question": "is it allowed for a finite automaton to have zero accept states", "pages": [36], "type": "math"}
+{"question": "what is E_DFA", "pages": [196], "type": "math"}
+{"question": "what are the three conditions of the pumping lemma for regular languages", "pages": [78], "type": "math"}
+{"question": "what are the regular operations", "pages": [44], "type": "math"}
+{"question": "if you combine two regular languages with AND, is the result still regular", "pages": [46], "type": "text"}
+{"question": "how do you turn a DFA into a context-free grammar", "pages": [107], "type": "text"}
+{"question": "how can closure properties show that strings with equal numbers of 0s and 1s are not regular", "pages": [81], "type": "text"}
+{"question": "what is a regular language", "pages": [40], "type": "text"}
+{"question": "if an NFA recognizes a language, is that language regular", "pages": [56], "type": "text"}
+{"question": "how do you prove a language is not context free", "pages": [125], "type": "text"}
+{"question": "is the language of strings of 1s whose length is a perfect square regular", "pages": [82], "type": "math"}
+{"question": "what is the formal definition of a regular expression", "pages": [64], "type": "math"}
+{"question": "formally, what does it mean for a finite automaton to accept a string", "pages": [40], "type": "math"}
+{"question": "what is A_DFA", "pages": [194], "type": "math"}
+{"question": "what is the time complexity of quicksort", "pages": [], "type": "text"}
+{"question": "is the class of regular languages closed under union", "pages": [45], "type": "text"}
+{"question": "if you glue two regular languages end to end, is the result regular", "pages": [47], "type": "text"}
+{"question": "can every regular expression be turned into a finite automaton", "pages": [66, 67], "type": "text"}
+{"question": "is the language of strings with some number of 0s followed by the same number of 1s regular", "pages": [80], "type": "math"}
+{"question": "what is the formal definition of a context-free grammar", "pages": [104], "type": "math"}
+{"question": "what is Chomsky normal form", "pages": [109], "type": "math"}
+{"question": "what is the formal definition of a pushdown automaton", "pages": [113], "type": "math"}
+{"question": "what are the conditions of the pumping lemma for context-free languages", "pages": [125], "type": "math"}
+{"question": "what is the formal definition of a Turing machine", "pages": [168], "type": "math"}
+{"question": "what is the difference between a decidable language and a recognizable language", "pages": [170], "type": "text"}
+{"question": "what does the Church-Turing thesis say", "pages": [183], "type": "text"}
+{"question": "is A_TM decidable", "pages": [202], "type": "math"}
+{"question": "how does backpropagation train a neural network", "pages": [], "type": "text"}
+{"question": "what is a hash table", "pages": [], "type": "text"}
