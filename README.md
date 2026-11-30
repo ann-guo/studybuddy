@@ -68,7 +68,7 @@ OLLAMA_MODEL=llama3.2:3b     # if using ollama: run `ollama pull llama3.2:3b` fi
 
 Index the book (skip the front matter and index pages):
 ```bash
-python ingest.py data/sipser.pdf --pages 15-420
+python ingest.py data/sipser.pdf --pages 15-420 --page-offset 24
 ```
 
 Use it:
@@ -80,4 +80,4 @@ python evaluate.py                                    # retrieval evaluation
 python evaluate.py --answers                          # + answer checks
 ```
 
-`PAGE_OFFSET` in `answer.py` (24 for this book) converts PDF page numbers to the printed page numbers used in citations.
+`--page-offset` converts PDF page numbers to the book's printed page numbers in citations (24 for Sipser). For another book, open the PDF at printed page 1: the offset is its PDF page number minus 1. Any textbook PDF with a real text layer works; re-running `ingest.py` replaces the previous book.

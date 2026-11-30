@@ -7,6 +7,9 @@ PDF  ->  page text (PyMuPDF)  ->  overlapping chunks (each remembers its page)
 Run:
     python ingest.py data/sipser.pdf                 # whole book
     python ingest.py data/sipser.pdf --pages 15-420  # only PDF pages 15 to 420
+    python ingest.py data/sipser.pdf --pages 15-420 --page-offset 24
+        # --page-offset: printed page = PDF page - offset, so citations match the book.
+        # Find it by opening the PDF at printed page 1: offset = (its PDF page number) - 1.
 """
 
 import argparse
@@ -178,6 +181,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("pdf", help="path to the textbook PDF")
     parser.add_argument("--pages", help="PDF page range to index, e.g. 15-420 (default: all)")
+    parser.add_argument("--page-offset", type=int, default=0,
+                        help="printed page = PDF page - offset (default 0: cite PDF page numbers)")
     args = parser.parse_args()
 
     print(f"Reading {args.pdf} ...")
@@ -191,7 +196,11 @@ def main():
     with CHUNKS_FILE.open("w") as f:
         for c in chunks:
             f.write(json.dumps(c) + "\n")
-    INFO_FILE.write_text(json.dumps({"pdf": str(Path(args.pdf).resolve()), "pages": args.pages}))
+    INFO_FILE.write_text(json.dumps({
+        "pdf": str(Path(args.pdf).resolve()),
+        "pages": args.pages,
+        "page_offset": args.page_offset,   # read by answer.py for citations
+    }))
     print(f"  saved chunks to {CHUNKS_FILE}")
 
     print(f"Embedding with {EMBED_MODEL} (first run downloads the model) ...")

@@ -13,11 +13,32 @@ run:
 """
 
 import argparse
+import json
+from pathlib import Path
 
 from llm import generate
 from retriever import Retriever
 
-PAGE_OFFSET = 24   # Sipser: printed page = PDF page - 24
+INFO_FILE = Path("data/index_info.json")   # written by ingest.py
+
+
+def load_page_offset():
+    """
+    Printed page = PDF page - offset. Each book has its own offset, saved by
+    `ingest.py --page-offset N` with the index, so switching books needs no code edits.
+    """
+    try:
+        info = json.loads(INFO_FILE.read_text())
+    except (OSError, ValueError):
+        return 0
+    if "page_offset" not in info:
+        print("Note: no page offset saved with this index, so citations use PDF page numbers. "
+              "Re-run ingest.py with --page-offset N to cite the book's printed pages.")
+        return 0
+    return int(info["page_offset"])
+
+
+PAGE_OFFSET = load_page_offset()
 
 EXPAND_PROMPT = """Rewrite this question as a short search query for a textbook.
 - Spell out every abbreviation and keep the abbreviation too (for example: DFA -> deterministic finite automaton DFA).
