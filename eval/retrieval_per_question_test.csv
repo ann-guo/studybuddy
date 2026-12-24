@@ -1,0 +1,21 @@
+question,type,method,strategy,gold_pages,rank_of_first_correct,top_pages_printed
+what is rice's theorem?,text,hybrid,glued,219 241,1,219 241 272 244 -5
+What distinguishes a linear bounded automaton (LBA) from an ordinary Turing machine?,text,hybrid,glued,221,1,221 222 350 349 189
+How many different configurations can an LBA have?,math,hybrid,glued,222,1,222 221 353 169 112
+How can you tell if an LBA is stuck in a loop?,text,hybrid,glued,222 223,1,222 221 223 224 170
+How do you prove it's undecidable whether a CFG generates every string?,text,hybrid,glued,225,1,225 240 139 199 198
+"When a PDA checks a computation history, why is every other configuration written backwards?",text,hybrid,glued,226,1,226 115 121 112 116
+What does it mean for language A to be polynomial-time reducible to language B?,text,hybrid,glued,300,2,304 300 301 351 337
+"In the reduction from 3SAT to CLIQUE, what does each triple of graph nodes represent?",text,hybrid,glued,302,1,302 303 311 313 324
+Which two conditions must a language B satisfy to be NP-complete?,text,hybrid,glued,304,1,304 337 310 311 320
+"In the Cook-Levin theorem proof, what does a tableau represent?",text,hybrid,glued,305 306,3,339 386 306 383 387
+"In the Cook-Levin proof, how does the formula make sure each cell has exactly one symbol?",text,hybrid,glued,306 307,2,340 306 386 307 299
+what is a universal turing machine?,text,hybrid,glued,202,9,183 188 168 166 178
+what does reducibility mean?,text,hybrid,glued,215 216,9,300 234 237 304 235
+What is the halting problem?,text,hybrid,glued,216,1,216 170 202 201 239
+Why does a DFA have to repeat a state when it reads a long enough string?,text,hybrid,glued,78 79,3,213 48 79 196 55
+Why is P vs NP such an important open problem?,text,hybrid,glued,298,3,299 294 298 297 363
+Does adding more tapes make a Turing machine more powerful?,text,hybrid,glued,176 177 178,2,282 176 177 188 165
+why are PDAs and context-free grammars equally powerful?,text,hybrid,glued,117,1,117 111 130 121 102
+Can nondeterministic pushdown automata recognize languages that deterministic ones can't?,text,hybrid,glued,113 116 130 131,1,113 130 -1 117 111
+What is an ambiguous grammar?,text,hybrid,glued,107 108,1,108 107 148 103 106

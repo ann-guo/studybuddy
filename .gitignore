@@ -18,3 +18,4 @@ __pycache__/
 eval/judge_per_question.csv
 llamaindex_storage/
 eval/trial/
+eval/progress_*.jsonl

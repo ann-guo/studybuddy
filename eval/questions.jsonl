@@ -38,3 +38,23 @@
 {"question": "is A_TM decidable", "pages": [202], "type": "math"}
 {"question": "how does backpropagation train a neural network", "pages": [], "type": "text"}
 {"question": "what is a hash table", "pages": [], "type": "text"}
+{"question": "what is rice's theorem?", "pages": [219, 241], "type": "text", "split": "test"}
+{"question": "What distinguishes a linear bounded automaton (LBA) from an ordinary Turing machine?", "pages": [221], "type": "text", "split": "test"}
+{"question": "How many different configurations can an LBA have?", "pages": [222], "type": "math", "split": "test"}
+{"question": "How can you tell if an LBA is stuck in a loop?", "pages": [222, 223], "type": "text", "split": "test"}
+{"question": "How do you prove it's undecidable whether a CFG generates every string?", "pages": [225], "type": "text", "split": "test"}
+{"question": "When a PDA checks a computation history, why is every other configuration written backwards?", "pages": [226], "type": "text", "split": "test"}
+{"question": "What does it mean for language A to be polynomial-time reducible to language B?", "pages": [300], "type": "text", "split": "test"}
+{"question": "In the reduction from 3SAT to CLIQUE, what does each triple of graph nodes represent?", "pages": [302], "type": "text", "split": "test"}
+{"question": "Which two conditions must a language B satisfy to be NP-complete?", "pages": [304], "type": "text", "split": "test"}
+{"question": "In the Cook-Levin theorem proof, what does a tableau represent?", "pages": [305, 306], "type": "text", "split": "test"}
+{"question": "In the Cook-Levin proof, how does the formula make sure each cell has exactly one symbol?", "pages": [306, 307], "type": "text", "split": "test"}
+{"question": "what is a universal turing machine?", "pages": [202], "type": "text", "split": "test"}
+{"question": "what does reducibility mean?", "pages": [215, 216], "type": "text", "split": "test"}
+{"question": "What is the halting problem?", "pages": [216], "type": "text", "split": "test"}
+{"question": "Why does a DFA have to repeat a state when it reads a long enough string?", "pages": [78, 79], "type": "text", "split": "test"}
+{"question": "Why is P vs NP such an important open problem?", "pages": [298], "type": "text", "split": "test"}
+{"question": "Does adding more tapes make a Turing machine more powerful?", "pages": [176, 177, 178], "type": "text", "split": "test"}
+{"question": "why are PDAs and context-free grammars equally powerful?", "pages": [117], "type": "text", "split": "test"}
+{"question": "Can nondeterministic pushdown automata recognize languages that deterministic ones can't?", "pages": [113, 116, 130, 131], "type": "text", "split": "test"}
+{"question": "What is an ambiguous grammar?", "pages": [107, 108], "type": "text", "split": "test"}

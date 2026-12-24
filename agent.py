@@ -17,8 +17,9 @@ verify is not another LLM call. it uses checks.py, which is plain code:
   - it cites a page it was never shown                     -> invented citation
   - a quote isn't word for word on the page it cites       -> made up or misattributed
   - no citations or no quotes at all                       -> can't be checked
-each retry ADDS the new pages to the ones already found (up to MAX_PAGES), so a
-second search can only give the model more evidence, never less.
+each retry puts its new pages FIRST and fills the rest (up to MAX_PAGES) with the ones
+already found. so the model always reads what the latest search found, but the oldest
+pages can drop out.
 
 run:
     python agent.py "what is a DFA"
@@ -86,7 +87,7 @@ def build_graph(retriever, max_retries=MAX_RETRIES, offset=PAGE_OFFSET, mode="hy
         pages = list(state.get("pages", []))
         known = {p["pdf_page"] for p in pages}
         new = [p for p in found if p["pdf_page"] not in known]
-        pages = (pages + new)[:MAX_PAGES]
+        pages = (new + pages)[:MAX_PAGES]      # new first, or a full list would cut them off
         return {"pages": pages,
                 "steps": [{"step": "retrieve", "query": query,
                            "new_pages": [p["printed_page"] for p in new],

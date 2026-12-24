@@ -27,6 +27,11 @@ step 7: evaluation
    only one setup is scored on the held-out questions on purpose: picking the best of 12
    on them would be tuning on them.
 
+if a run stops partway (rate limit, lost connection, Ctrl+C), run the SAME command again:
+finished answers are saved as it goes (eval/progress_*.jsonl) and reused. if the settings,
+code or index changed in between, it stops and says what changed instead of mixing answers;
+add --restart to throw the saved ones away and start over.
+
 test questions live in eval/questions.jsonl, one per line:
    {"question": "what is a DFA", "pages": [35], "type": "text"}
    pages = PRINTED page numbers where the answer is (any of them counts as correct)
@@ -36,11 +41,13 @@ test questions live in eval/questions.jsonl, one per line:
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import time
 from pathlib import Path
 
+import llm
 from answer import PAGE_OFFSET, answer_from_queries, expand_query, search_queries
 from checks import cited_pages
 from llm import model_name
@@ -56,6 +63,7 @@ SPLITS = ["dev", "test"]   # dev = used while building; test = held-out
 SPLIT_NAMES = {"dev": "dev questions", "test": "held-out questions"}
 RETRIEVE_CHUNKS = 10   # chunks retrieved per search when measuring ranks
 ANSWER_CHUNKS = 4      # chunks given to the LLM when answering (same as the app)
+REQUESTS_PER_MINUTE = 12   # free-tier Gemini allows 15 for gemini-3.5-flash-lite
 
 
 # ---------------- loading ----------------
@@ -207,42 +215,128 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+# ---------------- saving progress ----------------
+
+# Any change to these could change an answer or its grade.
+CODE_FILES = ["agent.py", "answer.py", "checks.py", "config.py", "evaluate.py", "judge.py",
+              "llm.py", "retriever.py"]
+INDEX_FILES = ["data/chunks.jsonl", "data/index_info.json"]
+
+
+def run_settings(method, strategy, offset, judge):
+    """Everything that affects the answers. Two runs may share answers only if these match."""
+    from config import EMBED_MODEL, QUERY_PREFIX
+    settings = {"method": method, "strategy": strategy, "offset": offset, "judge": judge,
+                "model": model_name(), "embeddings": EMBED_MODEL, "query prefix": QUERY_PREFIX}
+    for name in CODE_FILES + INDEX_FILES:
+        settings[name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()[:16]
+    return settings
+
+
+class Progress:
+    """
+    Finished answers of one run, saved one per line, so a stopped run can continue.
+    The first line holds the run's settings; each other line is {"key": ..., "row": ...}.
+    The key holds the whole question (with its pages), so an edited question is redone.
+    """
+
+    def __init__(self, path, settings, restart=False):
+        self.path, self.rows = path, {}
+        if path.exists() and not restart:
+            lines = []
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    lines.append(json.loads(line))
+                except ValueError:
+                    pass    # a line cut off when the run was killed: that answer is redone
+            old = lines[0].get("settings", {}) if lines else settings
+            changed = [k for k in {**old, **settings} if old.get(k) != settings.get(k)]
+            if changed:
+                raise SystemExit(
+                    f"{path} has {len(lines) - 1} saved answers from a run that didn't finish, "
+                    f"but this changed since: {', '.join(changed)}.\nMixing them would make the "
+                    "results meaningless. Undo the change to continue that run, or add "
+                    "--restart to start over.")
+            self.rows = {item["key"]: item["row"] for item in lines[1:]}
+        with path.open("w", encoding="utf-8") as f:
+            f.write(json.dumps({"settings": settings}) + "\n")
+            for key, row in self.rows.items():
+                f.write(json.dumps({"key": key, "row": row}) + "\n")
+        if self.rows:
+            print(f"Continuing an earlier run: {len(self.rows)} saved answers in {path}")
+
+    def get(self, key):
+        return self.rows.get(key)
+
+    def save(self, key, row):
+        if row.get("judge_grade") == "":     # the judge failed: redo it if the run continues
+            return
+        self.rows[key] = row
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": key, "row": row}) + "\n")
+
+    def delete(self):
+        self.path.unlink(missing_ok=True)
+
+
 # ---------------- 2. answers ----------------
 
 ABSTAIN = "couldn't find this"
 GRADE_COLUMN = "your_grade (correct / partly / wrong)"
 
 
-def evaluate_answers(retriever, questions, expansions, method, strategy, offset, judge=False):
+def stopwatch():
+    """
+    Returns a function giving the milliseconds since now, without the time spent waiting
+    for rate limits: that says something about my Gemini plan, not about the system.
+    """
+    start, waited = time.perf_counter(), llm.waited_seconds
+    return lambda: round((time.perf_counter() - start - (llm.waited_seconds - waited)) * 1000)
+
+
+def evaluate_answers(retriever, questions, expansions, method, strategy, offset, judge=False,
+                     progress=None):
     rows = []
     for i, q in enumerate(questions, start=1):
-        print(f"  answering ({i}/{len(questions)}): {q['question']}")
         text, expansion = q["question"], expansions[q["question"]]
+        key = json.dumps([q, expansion], sort_keys=True)
+        if progress and progress.get(key):
+            rows.append(progress.get(key))
+            continue
+        print(f"  answering ({i}/{len(questions)}): {text}")
         if strategy == "none" or expansion.strip().lower() == text.strip().lower():
             qs, combine = [text], "glued"          # one query: combine has no effect
         else:
             qs, combine = [text, expansion], strategy
-        start = time.perf_counter()
+        elapsed_ms = stopwatch()
         out = answer_from_queries(text, qs, retriever, k=ANSWER_CHUNKS, mode=method,
                                   offset=offset, combine=combine)
-        ms = round((time.perf_counter() - start) * 1000)
+        ms = elapsed_ms()
         rows.append(answer_row(q, out["answer"], out["pages"], ms, searches=1, judge=judge))
+        if progress:
+            progress.save(key, rows[-1])
         time.sleep(1)
     return rows
 
 
-def evaluate_agent(retriever, questions, offset, judge=False):
+def evaluate_agent(retriever, questions, offset, judge=False, progress=None):
     """Same questions through agent.py. Its expansion isn't cached (the agent does its own)."""
     from agent import build_graph
     app = build_graph(retriever, offset=offset)
     rows = []
     for i, q in enumerate(questions, start=1):
+        key = json.dumps(q, sort_keys=True)
+        if progress and progress.get(key):
+            rows.append(progress.get(key))
+            continue
         print(f"  agent ({i}/{len(questions)}): {q['question']}")
-        start = time.perf_counter()
+        elapsed_ms = stopwatch()
         final = app.invoke({"question": q["question"], "steps": []})
-        ms = round((time.perf_counter() - start) * 1000)
+        ms = elapsed_ms()
         rows.append(answer_row(q, final["answer"], final.get("pages", []), ms,
                                searches=len(final.get("queries", [])), judge=judge))
+        if progress:
+            progress.save(key, rows[-1])
         time.sleep(1)
     return rows
 
@@ -277,6 +371,8 @@ def answer_row(q, answer_text, pages, ms, searches, judge=False):
             verdict = judge_answer(q["question"], answer_text, pages)
             row["judge_grade"] = verdict["grade"]
             row["faithfulness"] = "" if verdict["faithfulness"] is None else verdict["faithfulness"]
+        except llm.RateLimitError:
+            raise       # every later call would fail too: stop here, continue later
         except RuntimeError as e:
             print(f"    judge failed: {e}")
             row["judge_grade"], row["faithfulness"] = "", ""
@@ -373,9 +469,16 @@ def main():
                         "saved to eval/trial/)")
     parser.add_argument("--tag", help="add to the retrieval output file names, e.g. --tag bge "
                         "writes eval/experiments/retrieval_results_bge.md (so runs don't overwrite each other)")
+    parser.add_argument("--rpm", type=float, default=REQUESTS_PER_MINUTE,
+                        help="most Gemini requests per minute (default %(default)s)")
+    parser.add_argument("--restart", action="store_true",
+                        help="ignore answers saved by a run that didn't finish")
     parser.add_argument("--skip-retrieval", action="store_true",
                         help="skip the retrieval table (when you only want answers)")
     args = parser.parse_args()
+    if args.rpm <= 0:
+        parser.error("--rpm must be more than 0")
+    llm.set_rpm(args.rpm)
 
     questions = load_questions(args.split)[:args.limit]
     if not questions:
@@ -391,6 +494,11 @@ def main():
     out_dir = EVAL_DIR / "trial" if args.limit else EVAL_DIR
     out_dir.mkdir(exist_ok=True)
     suffix = "" if args.split == "dev" else f"_{args.split}"
+    # opened before any LLM call, so a mismatch stops the run before it costs anything
+    settings = run_settings(args.method, args.strategy, args.offset, args.judge)
+    progress = {system: Progress(out_dir / f"progress_{system}{suffix}.jsonl", settings,
+                                 args.restart)
+                for system, wanted in [("pipeline", args.answers), ("agent", args.agent)] if wanted}
     expansions = get_expansions(questions, refresh=args.refresh_expansions)
     retriever = Retriever()
 
@@ -404,7 +512,8 @@ def main():
     if args.answers:
         print(f"\nGenerating answers with {args.method} + {args.strategy} ({model_name()})...")
         answer_rows = evaluate_answers(retriever, questions, expansions,
-                                       args.method, args.strategy, args.offset, args.judge)
+                                       args.method, args.strategy, args.offset, args.judge,
+                                       progress["pipeline"])
         summary = report_by_split(answer_rows, answer_summary)
         print(f"\n{summary}")
         (out_dir / f"answer_results{suffix}.md").write_text(
@@ -417,7 +526,8 @@ def main():
 
     if args.agent:
         print(f"\nAnswering with the agent ({model_name()})...")
-        agent_rows = evaluate_agent(retriever, questions, args.offset, args.judge)
+        agent_rows = evaluate_agent(retriever, questions, args.offset, args.judge,
+                                    progress["agent"])
         print(f"\n{report_by_split(agent_rows, answer_summary)}")
         save_answers(out_dir / f"answers_for_grading_agent{suffix}.csv", agent_rows)
         print(f"Saved {out_dir}/answers_for_grading_agent{suffix}.csv")
@@ -435,6 +545,9 @@ def main():
         (out_dir / f"comparison{suffix}.md").write_text(
             f"Pipeline vs. agent on {counts} ({model_name()})\n\n{table}\n\n{note}\n")
         print(f"Saved {out_dir}/comparison{suffix}.md")
+
+    for saved in progress.values():    # everything finished, so the next run starts fresh
+        saved.delete()
 
 
 def run_retrieval_eval(retriever, questions, expansions, offset, tag=None,
@@ -465,4 +578,8 @@ def run_retrieval_eval(retriever, questions, expansions, offset, tag=None,
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (RuntimeError, TimeoutError, ConnectionError) as e:
+        raise SystemExit(f"\nStopped: {e}\nFinished answers are saved. Run the same command "
+                         "again to continue (after a daily limit, wait until it resets).")

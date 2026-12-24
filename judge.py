@@ -35,6 +35,7 @@ from answer import PAGE_OFFSET, group_by_page
 from checks import is_decline
 
 EVAL_DIR = Path("eval")
+REQUESTS_PER_MINUTE = 12    # free-tier Gemini allows 15 for gemini-3.5-flash-lite
 GRADE_COLUMN = "your_grade (correct / partly / wrong)"
 ANSWER_CHUNKS = 4
 
@@ -206,6 +207,7 @@ def main():
             llm.OLLAMA_MODEL = args.judge_model
         else:
             llm.GEMINI_MODEL = args.judge_model
+    llm.set_rpm(REQUESTS_PER_MINUTE)
     from retriever import Retriever
     retriever = Retriever()
 
@@ -220,6 +222,10 @@ def main():
         pages = rebuild_pages(retriever, row, args.method, args.offset)
         try:
             result = judge_answer(row["question"], row["answer"], pages)
+        except llm.RateLimitError as e:
+            print(f"    stopping early: {e}\n    The results below cover only the "
+                  f"{len(out_rows)} answers judged so far.")
+            break
         except RuntimeError as e:
             print(f"    judge failed: {e}")
             continue

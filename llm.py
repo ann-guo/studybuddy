@@ -49,6 +49,37 @@ KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE", "2m")
 # Seconds to wait before each retry when Gemini is busy (then give up).
 RETRY_WAITS = [2, 5, 10, 20]
 
+# Free-tier Gemini allows only so many requests per minute. One question at a time never
+# gets near that, but an evaluation does, so it calls set_rpm() to space its requests out.
+min_gap = 0.0           # seconds between the starts of two Gemini requests; 0 = no spacing
+waited_seconds = 0.0    # time spent waiting on purpose, so timings can leave it out
+_last_request = None
+
+
+class RateLimitError(RuntimeError):
+    """A Gemini limit that waiting didn't clear. Later calls would fail too, so stop."""
+
+
+def set_rpm(requests_per_minute):
+    global min_gap
+    min_gap = 60 / requests_per_minute
+
+
+def _wait(seconds):
+    global waited_seconds
+    time.sleep(seconds)
+    waited_seconds += seconds
+
+
+def _space_out():
+    """Wait until min_gap seconds have passed since the last request started."""
+    global _last_request
+    if min_gap and _last_request is not None:
+        remaining = min_gap - (time.monotonic() - _last_request)
+        if remaining > 0:
+            _wait(remaining)
+    _last_request = time.monotonic()
+
 
 def model_name():
     return OLLAMA_MODEL if PROVIDER == "ollama" else GEMINI_MODEL
@@ -65,15 +96,33 @@ def _post_json(url, payload, headers=None, timeout=300):
         return json.loads(response.read())
 
 
-def _error_detail(http_error):
-    """Pull the human-readable message out of an HTTP error body."""
+def _read_error(http_error):
+    """HTTP error body -> (human-readable message, Gemini's list of details or [])."""
     body = http_error.read().decode(errors="replace")
     try:
         error = json.loads(body)["error"]
     except Exception:
-        return body
+        return body, []
     # Gemini sends {"error": {"message": ...}}; Ollama sends {"error": "..."}.
-    return error.get("message", str(error)) if isinstance(error, dict) else str(error)
+    if not isinstance(error, dict):
+        return str(error), []
+    return error.get("message", str(error)), error.get("details") or []
+
+
+def _is_daily_limit(details):
+    """Gemini names the limit you hit, e.g. "GenerateRequestsPerDayPerProjectPerModel-FreeTier"."""
+    return any("PerDay" in str(violation.get("quotaId", ""))
+               for d in details for violation in d.get("violations") or [])
+
+
+def _suggested_wait(details):
+    """Gemini often says how long to wait ("retryDelay": "34s"). 0 if it doesn't."""
+    for d in details:
+        try:
+            return min(float(str(d["retryDelay"]).rstrip("s")) + 1, 70)
+        except (KeyError, ValueError):
+            continue
+    return 0
 
 
 # ---------------- Ollama (local) ----------------
@@ -91,7 +140,7 @@ def _ollama(prompt, system, temperature, json_mode=False):
     try:
         data = _post_json(OLLAMA_URL, payload)
     except urllib.error.HTTPError as e:
-        detail = _error_detail(e)
+        detail, _ = _read_error(e)
         if "not found" in detail:
             raise RuntimeError(f"Model '{OLLAMA_MODEL}' isn't downloaded. Run: ollama pull {OLLAMA_MODEL}") from e
         raise RuntimeError(f"Ollama error: {detail}") from e
@@ -123,23 +172,30 @@ def _gemini(prompt, system, temperature, json_mode=False, schema=None):
     # wait a bit and try again, waiting longer each time ("exponential backoff").
     data = None
     for attempt, wait in enumerate(RETRY_WAITS + [None], start=1):
+        _space_out()
         try:
             data = _post_json(GEMINI_URL.format(model=GEMINI_MODEL), payload,
                               headers={"x-goog-api-key": key}, timeout=120)
             break
         except urllib.error.HTTPError as e:
-            detail = _error_detail(e)
+            detail, details = _read_error(e)
+            if e.code == 429 and _is_daily_limit(details):   # waiting a minute won't help
+                raise RateLimitError("Gemini's daily limit is used up. It resets at midnight "
+                                     "Pacific time.") from e
             if e.code in (429, 503) and wait is not None:
-                print(f"  Gemini busy ({e.code}), retrying in {wait}s "
+                if e.code == 429:
+                    wait = max(wait, _suggested_wait(details))
+                print(f"  Gemini busy ({e.code}), retrying in {wait:.0f}s "
                       f"(attempt {attempt}/{len(RETRY_WAITS) + 1})...", file=sys.stderr)
-                time.sleep(wait)
+                _wait(wait)
                 continue
             if e.code == 400 and schema and "responseSchema" in config:
                 # Some models reject a schema format; the prompt also describes the
                 # JSON shape, so drop the schema and try once more.
                 del config["responseSchema"]
                 continue
-            raise RuntimeError(f"Gemini error {e.code}: {detail}") from e
+            error = RateLimitError if e.code == 429 else RuntimeError
+            raise error(f"Gemini error {e.code}: {detail}") from e
         except urllib.error.URLError as e:
             raise RuntimeError(f"Can't reach Gemini: {e.reason}") from e
 

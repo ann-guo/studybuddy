@@ -24,7 +24,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from checks import citation_report
-from llm import generate, generate_json
+from llm import RateLimitError, generate, generate_json
 from retriever import Retriever
 
 INFO_FILE = Path("data/index_info.json")   # written by ingest.py
@@ -188,6 +188,8 @@ def generate_answer(question, pages, structured=False):
     try:
         data = generate_json(prompt, system=ANSWER_SYSTEM + STRUCTURED_RULES,
                              schema=ANSWER_SCHEMA)
+    except RateLimitError:
+        raise       # asking again would only hit the same limit
     except RuntimeError:
         # broken JSON twice in a row: fall back to a plain answer rather than failing
         return generate(prompt, system=ANSWER_SYSTEM), []
