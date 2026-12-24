@@ -1,0 +1,6 @@
+# only needed for llamaindex_baseline.py (the framework comparison)
+-r requirements.txt
+llama-index-core>=0.14
+llama-index-retrievers-bm25>=0.5
+llama-index-readers-file>=0.4
+llama-index-embeddings-huggingface>=0.5

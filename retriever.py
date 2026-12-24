@@ -18,9 +18,8 @@ import chromadb
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
-EMBED_MODEL = "all-MiniLM-L6-v2"   # must match ingest.py
-DB_DIR = "chroma_db"
-COLLECTION = "textbook"
+from config import DB_DIR, EMBED_MODEL, QUERY_PREFIX, collection_name   # shared with ingest.py
+COLLECTION = collection_name()
 CHUNKS_FILE = Path("data/chunks.jsonl")
 
 RRF_K = 60          # standard constant from the original RRF paper
@@ -54,7 +53,12 @@ class Retriever:
         # Search the plain text; older indexes without "search_text" still work.
         self.bm25 = BM25Okapi([tokenize(c.get("search_text", c["text"])) for c in self.chunks])
         self.model = SentenceTransformer(EMBED_MODEL)
-        self.collection = chromadb.PersistentClient(path=DB_DIR).get_collection(COLLECTION)
+        try:
+            self.collection = chromadb.PersistentClient(path=DB_DIR).get_collection(COLLECTION)
+        except Exception as e:
+            raise SystemExit(f"No index for {EMBED_MODEL} yet. Build it first:\n"
+                             f"  EMBED_MODEL={EMBED_MODEL} python ingest.py <pdf> --pages ... "
+                             f"--page-offset ...") from e
 
     # ---- the two building blocks ----
 
@@ -66,7 +70,7 @@ class Retriever:
 
     def semantic(self, query, k=CANDIDATES):
         """Return [(chunk_id, cosine_similarity)], best first."""
-        q_vec = self.model.encode([query], normalize_embeddings=True).tolist()
+        q_vec = self.model.encode([QUERY_PREFIX + query], normalize_embeddings=True).tolist()
         res = self.collection.query(query_embeddings=q_vec, n_results=k)
         return [(cid, 1 - d) for cid, d in zip(res["ids"][0], res["distances"][0])]
 
@@ -107,10 +111,11 @@ class Retriever:
         """
         Search several versions of a question SEPARATELY, then merge their rankings with RRF.
 
-        Why not glue them into one long query? Extra words in one version (e.g. noise
-        from query expansion) would then dilute every search. Searching separately
-        lets a page that ranks well for EITHER version reach the top.
-        With one query this is exactly the same as a normal search.
+        This only merges when it gets more than one query (the "separate" strategy).
+        The default strategy, "glued", joins the question and its expansion into ONE
+        query before calling this, so no merging across queries happens. I expected
+        separate to win (extra words could dilute a glued search), but on the 37 test
+        questions glued did better: hybrid Hit@3 76% vs 70%, with the same MRR (0.65).
         """
         rankings, kw_rank, sem_rank = [], {}, {}
         for query in queries:

@@ -14,3 +14,7 @@ __pycache__/
 # Mac and spreadsheet files
 .DS_Store
 *.numbers
+
+eval/judge_per_question.csv
+llamaindex_storage/
+eval/trial/

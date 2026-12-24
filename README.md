@@ -30,6 +30,13 @@ question
   → answer + the exact source text, so the reader can check it
 ```
 
+On top of that pipeline:
+
+- **Structured answers.** With `--structured` (and in the API), the answer comes back as JSON with a short exact quote for every citation, and plain code checks that each quote really appears on the page it cites.
+- **A self-correcting agent** (`agent.py`, LangGraph). It drafts an answer, verifies the citations and quotes, and if the check fails, rewrites the search query and tries again (up to 2 retries). If it still can't verify an answer, it declines instead of showing an unverified one.
+- **An API** (`api.py`, FastAPI): `/ask` for the pipeline, `/agent` for the agent, and `/agent/stream`, which streams each agent step as it happens. Requests are validated, LLM failures return a 502, and responses carry page numbers and short quotes, never the book's text.
+- **Automatic grading** (`judge.py`). An LLM judge splits each answer into claims and checks each one against the retrieved pages (the idea behind RAGAS "faithfulness"). It is measured against my hand grades before I trust it.
+
 | Step | File | Tools |
 | --- | --- | --- |
 | PDF → text with math preserved → 200-word overlapping chunks | `ingest.py` | PyMuPDF |
@@ -37,8 +44,14 @@ question
 | Keyword + embedding search, merged with RRF | `retriever.py` | rank-bm25 |
 | Query expansion, cited answers | `answer.py` | |
 | LLM calls (swappable provider) | `llm.py` | Gemini API or a local model via Ollama |
+| Settings: embedding model, query prefix | `config.py` | |
+| Quote and citation checks (no LLM) | `checks.py` | |
+| Self-correcting agent | `agent.py` | LangGraph |
+| Web API with streaming | `api.py` | FastAPI, uvicorn |
 | Web UI | `app.py` | Streamlit |
 | Evaluation | `evaluate.py` | |
+| LLM judge (faithfulness) | `judge.py` | |
+| Same retrieval built with a framework, for comparison | `llamaindex_baseline.py` | LlamaIndex |
 
 ### Design decisions
 
@@ -46,11 +59,24 @@ question
 - **Two versions of each chunk.** Search uses plain text; the LLM reads text with superscripts and subscripts marked as `^{ }` and `_{ }`. This keeps the math readable (`xy^{i}z` instead of `xyiz`) without changing retrieval.
 - **Answer only from retrieved pages.** The prompt requires a page citation for every claim, keeping the book's qualifiers ("exactly one", "for each"), and saying "I couldn't find this" instead of guessing.
 - **Swappable LLM.** One function in `llm.py` talks to either Gemini (better answers) or a local Ollama model (free, private, runs offline). Calls use plain HTTP, with retries and exponential backoff for "server busy" errors.
+- **Verification is code, not another LLM call.** The agent's check (is every quote word for word on the page it cites, and is every cited page one it was shown) is deterministic, fast and free, so retrying costs only the extra search and draft.
+- **LangGraph for orchestration only.** The agent's nodes are my own retrieval, prompt and LLM functions; LangGraph only runs the loop and carries the state between steps. I didn't use LangChain's components because the existing parts were already tested.
+- **Benchmark a framework before adopting it.** `llamaindex_baseline.py` rebuilds the retrieval with LlamaIndex (once with its own PDF reader, once on my extracted chunks) and runs it through the same evaluation. If they tie, the framework wins, because less custom code is easier to maintain.
 - **Fits an 8 GB laptop.** A 4,096-token context window (prompts need about 1,500) and unloading the local model after 2 minutes keep memory use down.
+
+## Folder layout
+
+```
+*.py            the system (see the table above)
+eval/           test questions and current results (eval/README.md explains each file)
+eval/experiments/  one-off comparisons, e.g. embedding models
+archive/        old files kept for reference, unused by the code
+data/, chroma_db/, llamaindex_storage/   the book and its indexes (not in git)
+```
 
 ## Running it
 
-Requirements: Python 3.9+, your own PDF of the textbook, and either a Gemini API key or [Ollama](https://ollama.com).
+Requirements: Python 3.10+, your own PDF of the textbook, and either a Gemini API key or [Ollama](https://ollama.com).
 
 ```bash
 python3 -m venv .venv
@@ -78,6 +104,18 @@ python answer.py "what is a DFA"                      # one answer in the termin
 python retriever.py "pumping lemma" --mode compare    # compare search methods
 python evaluate.py                                    # retrieval evaluation
 python evaluate.py --answers                          # + answer checks
+python answer.py "what is a DFA" --structured         # JSON answer, quotes checked
+python agent.py "what is a DFA"                       # the agent, step by step
+uvicorn api:app --reload                              # API; try it at http://127.0.0.1:8000/docs
+python evaluate.py --answers --agent --judge --skip-retrieval --limit 5   # trial run, saved to eval/trial/
+python evaluate.py --answers --agent --judge --skip-retrieval   # pipeline vs. agent, judged
+python evaluate.py --split test                       # held-out questions only (see eval/README.md)
+python judge.py eval/answers_for_grading.csv          # judge vs. your hand grades
+
+EMBED_MODEL=BAAI/bge-small-en-v1.5 python evaluate.py --tag bge   # try another embedding model (build its index first)
+
+python -m pip install -r requirements-llamaindex.txt  # only for the framework comparison
+python llamaindex_baseline.py                         # my retrieval vs. LlamaIndex
 ```
 
 `--page-offset` converts PDF page numbers to the book's printed page numbers in citations (24 for Sipser). For another book, open the PDF at printed page 1: the offset is its PDF page number minus 1. Any textbook PDF with a real text layer works; re-running `ingest.py` replaces the previous book.

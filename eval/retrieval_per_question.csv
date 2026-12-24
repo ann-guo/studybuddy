@@ -16,7 +16,7 @@ what are the three conditions of the pumping lemma for regular languages,math,ke
 what are the regular operations,math,keyword,none,44,1,44 371 63 58 45
 "if you combine two regular languages with AND, is the result still regular",text,keyword,none,46,,59 45 92 47 60
 how do you turn a DFA into a context-free grammar,text,keyword,none,107,1,107 102 109 117 105
-how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,none,81,,90 97 80 280 77
+how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,none,81,,90 97 280 80 77
 what is a regular language,text,keyword,none,40,,77 64 66 56 69
 "if an NFA recognizes a language, is that language regular",text,keyword,none,56,1,56 67 85 92 96
 how do you prove a language is not context free,text,keyword,none,125,5,200 158 156 108 125
@@ -27,7 +27,7 @@ what is A_DFA,math,keyword,none,194,1,194 210 202 357 360
 is the class of regular languages closed under union,text,keyword,none,45,2,47 45 90 93 156
 "if you glue two regular languages end to end, is the result regular",text,keyword,none,47,7,64 281 70 135 390
 can every regular expression be turned into a finite automaton,text,keyword,none,66 67,1,66 70 196 306 56
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,none,80,1,80 63 89 82 280
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,none,80,1,80 89 82 280 63
 what is the formal definition of a context-free grammar,math,keyword,none,104,2,102 104 108 109 117
 what is Chomsky normal form,math,keyword,none,109,1,109 198 291 290 111
 what is the formal definition of a pushdown automaton,math,keyword,none,113,1,113 35 53 117 115
@@ -49,11 +49,11 @@ what is the type of the transition function of an NFA,math,keyword,glued,53,1,53
 "in Example 1.38, what is the transition from state q1 on input 1",math,keyword,glued,54,,37 48 36 87 53
 is it allowed for a finite automaton to have zero accept states,math,keyword,glued,36,3,35 53 36 48 34
 what is E_DFA,math,keyword,glued,196,1,196 214 212 200 194
-what are the three conditions of the pumping lemma for regular languages,math,keyword,glued,78,9,77 91 81 125 97
+what are the three conditions of the pumping lemma for regular languages,math,keyword,glued,78,9,77 91 125 81 97
 what are the regular operations,math,keyword,glued,44,1,44 371 58 156 64
 "if you combine two regular languages with AND, is the result still regular",text,keyword,glued,46,5,77 90 58 93 46
 how do you turn a DFA into a context-free grammar,text,keyword,glued,107,1,107 139 156 117 104
-how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,glued,81,8,97 80 90 77 82
+how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,glued,81,,97 80 90 77 82
 what is a regular language,text,keyword,glued,40,,66 64 124 93 56
 "if an NFA recognizes a language, is that language regular",text,keyword,glued,56,1,56 67 196 85 45
 how do you prove a language is not context free,text,keyword,glued,125,1,125 158 128 157 129
@@ -64,7 +64,7 @@ what is A_DFA,math,keyword,glued,194,1,194 210 133 55 130
 is the class of regular languages closed under union,text,keyword,glued,45,4,58 90 47 45 93
 "if you glue two regular languages end to end, is the result regular",text,keyword,glued,47,6,44 58 64 371 90
 can every regular expression be turned into a finite automaton,text,keyword,glued,66 67,2,196 66 70 45 124
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,glued,80,1,80 77 82 63 157
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,glued,80,1,80 77 82 157 125
 what is the formal definition of a context-free grammar,math,keyword,glued,104,1,104 102 109 108 103
 what is Chomsky normal form,math,keyword,glued,109,1,109 198 291 290 111
 what is the formal definition of a pushdown automaton,math,keyword,glued,113,1,113 53 35 115 40
@@ -72,7 +72,7 @@ what are the conditions of the pumping lemma for context-free languages,math,key
 what is the formal definition of a Turing machine,math,keyword,glued,168,,167 53 185 35 40
 what is the difference between a decidable language and a recognizable language,text,keyword,glued,170,2,209 170 212 180 271
 what does the Church-Turing thesis say,text,keyword,glued,183,1,183 281 176 178 261
-is A_TM decidable,math,keyword,glued,202,3,210 216 202 271 209
+is A_TM decidable,math,keyword,glued,202,3,210 216 202 209 271
 what is a DFA,text,keyword,separate,35,8,55 48 196 213 53
 what is the formal definition of a nondeterministic finite automaton,math,keyword,separate,53,1,53 113 35 40 36
 does every NFA have an equivalent DFA,text,keyword,separate,55,2,56 55 48 86 139
@@ -93,7 +93,7 @@ how do you turn a DFA into a context-free grammar,text,keyword,separate,107,1,10
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,separate,81,,97 90 80 77 82
 what is a regular language,text,keyword,separate,40,,66 64 56 77 124
 "if an NFA recognizes a language, is that language regular",text,keyword,separate,56,1,56 67 55 196 45
-how do you prove a language is not context free,text,keyword,separate,125,2,158 125 157 156 200
+how do you prove a language is not context free,text,keyword,separate,125,2,158 125 156 200 117
 is the language of strings of 1s whose length is a perfect square regular,math,keyword,separate,82,1,82 64 89 91 66
 what is the formal definition of a regular expression,math,keyword,separate,64,1,64 67 65 69 196
 "formally, what does it mean for a finite automaton to accept a string",math,keyword,separate,40,,36 35 53 38 72
@@ -101,7 +101,7 @@ what is A_DFA,math,keyword,separate,194,1,194 210 202 133 55
 is the class of regular languages closed under union,text,keyword,separate,45,4,90 58 93 45 47
 "if you glue two regular languages end to end, is the result regular",text,keyword,separate,47,4,64 44 90 47 45
 can every regular expression be turned into a finite automaton,text,keyword,separate,66 67,1,66 196 70 45 124
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,separate,80,1,80 82 63 77 157
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,separate,80,1,80 82 77 157 63
 what is the formal definition of a context-free grammar,math,keyword,separate,104,2,102 104 108 109 117
 what is Chomsky normal form,math,keyword,separate,109,1,109 198 291 111 290
 what is the formal definition of a pushdown automaton,math,keyword,separate,113,1,113 53 35 115 40
@@ -109,7 +109,7 @@ what are the conditions of the pumping lemma for context-free languages,math,key
 what is the formal definition of a Turing machine,math,keyword,separate,168,,167 185 40 53 113
 what is the difference between a decidable language and a recognizable language,text,keyword,separate,170,3,209 212 170 271 189
 what does the Church-Turing thesis say,text,keyword,separate,183,1,183 281 178 188 176
-is A_TM decidable,math,keyword,separate,202,3,210 216 202 271 261
+is A_TM decidable,math,keyword,separate,202,3,210 216 202 261 209
 what is a DFA,text,keyword,expanded,35,3,53 113 35 36 48
 what is the formal definition of a nondeterministic finite automaton,math,keyword,expanded,53,1,53 35 113 40 130
 does every NFA have an equivalent DFA,text,keyword,expanded,55,2,56 55 48 53 86
@@ -130,7 +130,7 @@ how do you turn a DFA into a context-free grammar,text,keyword,expanded,107,3,13
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,keyword,expanded,81,8,97 80 77 90 82
 what is a regular language,text,keyword,expanded,40,,66 93 124 64 41
 "if an NFA recognizes a language, is that language regular",text,keyword,expanded,56,1,56 91 -5 196 66
-how do you prove a language is not context free,text,keyword,expanded,125,1,125 158 128 157 129
+how do you prove a language is not context free,text,keyword,expanded,125,1,125 158 128 129 157
 is the language of strings of 1s whose length is a perfect square regular,math,keyword,expanded,82,3,66 196 82 45 70
 what is the formal definition of a regular expression,math,keyword,expanded,64,1,64 65 67 69 196
 "formally, what does it mean for a finite automaton to accept a string",math,keyword,expanded,40,4,35 36 53 40 194
@@ -138,7 +138,7 @@ what is A_DFA,math,keyword,expanded,194,1,194 133 55 130 48
 is the class of regular languages closed under union,text,keyword,expanded,45,7,58 44 90 93 60
 "if you glue two regular languages end to end, is the result regular",text,keyword,expanded,47,,44 58 371 156 64
 can every regular expression be turned into a finite automaton,text,keyword,expanded,66 67,2,196 66 70 45 73
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,expanded,80,3,125 77 80 82 157
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,keyword,expanded,80,3,125 77 80 157 82
 what is the formal definition of a context-free grammar,math,keyword,expanded,104,1,104 102 109 108 103
 what is Chomsky normal form,math,keyword,expanded,109,1,109 198 156 111 291
 what is the formal definition of a pushdown automaton,math,keyword,expanded,113,1,113 53 35 40 130
@@ -146,21 +146,21 @@ what are the conditions of the pumping lemma for context-free languages,math,key
 what is the formal definition of a Turing machine,math,keyword,expanded,168,,167 53 35 185 40
 what is the difference between a decidable language and a recognizable language,text,keyword,expanded,170,1,170 209 180 212 271
 what does the Church-Turing thesis say,text,keyword,expanded,183,1,183 281 176 261 178
-is A_TM decidable,math,keyword,expanded,202,4,210 216 170 202 271
+is A_TM decidable,math,keyword,expanded,202,4,210 216 170 202 209
 what is a DFA,text,semantic,none,35,,48 54 70 51 55
 what is the formal definition of a nondeterministic finite automaton,math,semantic,none,53,1,53 113 70 35 36
 does every NFA have an equivalent DFA,text,semantic,none,55,,48 54 96 70 50
 what is the formal description of the NFA N1 in Example 1.38,math,semantic,none,54,1,54 48 53 51 67
 how is a DFA different from an NFA,text,semantic,none,48,1,48 54 53 51 70
 what is a GNFA and why is it used,text,semantic,none,70,1,70 73 71 72 74
-how do you decide whether a DFA accepts any strings at all,text,semantic,none,196,5,50 51 139 52 196
+how do you decide whether a DFA accepts any strings at all,text,semantic,none,196,6,50 51 139 52 78
 what is the type of the transition function of a finite automaton,math,semantic,none,35,1,35 36 34 40 70
 what is the type of the transition function of an NFA,math,semantic,none,53,2,48 53 57 55 70
 "in Example 1.38, what is the transition from state q2 on input 0",math,semantic,none,54,,43 173 34 87 169
 "in Example 1.38, what is the transition from state q1 on input 1",math,semantic,none,54,,173 34 87 43 35
 is it allowed for a finite automaton to have zero accept states,math,semantic,none,36,2,196 36 35 77 38
 what is E_DFA,math,semantic,none,196,3,48 57 196 53 50
-what are the three conditions of the pumping lemma for regular languages,math,semantic,none,78,2,91 78 77 125 81
+what are the three conditions of the pumping lemma for regular languages,math,semantic,none,78,2,91 78 77 125 97
 what are the regular operations,math,semantic,none,44,1,44 63 64 371 66
 "if you combine two regular languages with AND, is the result still regular",text,semantic,none,46,5,77 64 44 58 46
 how do you turn a DFA into a context-free grammar,text,semantic,none,107,1,107 102 106 146 145
@@ -190,21 +190,21 @@ does every NFA have an equivalent DFA,text,semantic,glued,55,8,70 48 53 373 86
 what is the formal description of the NFA N1 in Example 1.38,math,semantic,glued,54,3,53 48 54 36 57
 how is a DFA different from an NFA,text,semantic,glued,48,2,53 48 70 54 56
 what is a GNFA and why is it used,text,semantic,glued,70,1,70 71 73 72 56
-how do you decide whether a DFA accepts any strings at all,text,semantic,glued,196,1,196 213 333 70 48
+how do you decide whether a DFA accepts any strings at all,text,semantic,glued,196,1,196 213 78 333 70
 what is the type of the transition function of a finite automaton,math,semantic,glued,35,1,35 70 53 48 40
 what is the type of the transition function of an NFA,math,semantic,glued,53,1,53 55 70 57 48
 "in Example 1.38, what is the transition from state q2 on input 0",math,semantic,glued,54,,35 173 119 172 87
 "in Example 1.38, what is the transition from state q1 on input 1",math,semantic,glued,54,,35 173 34 48 119
 is it allowed for a finite automaton to have zero accept states,math,semantic,glued,36,2,35 36 196 38 77
 what is E_DFA,math,semantic,glued,196,6,56 70 54 48 53
-what are the three conditions of the pumping lemma for regular languages,math,semantic,glued,78,2,91 78 77 125 81
+what are the three conditions of the pumping lemma for regular languages,math,semantic,glued,78,2,91 78 77 125 97
 what are the regular operations,math,semantic,glued,44,2,64 44 371 63 66
 "if you combine two regular languages with AND, is the result still regular",text,semantic,glued,46,1,46 90 58 60 95
 how do you turn a DFA into a context-free grammar,text,semantic,glued,107,1,107 106 70 110 121
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,semantic,glued,81,,90 88 91 89 92
 what is a regular language,text,semantic,glued,40,10,44 66 70 45 36
 "if an NFA recognizes a language, is that language regular",text,semantic,glued,56,1,56 70 54 86 89
-how do you prove a language is not context free,text,semantic,glued,125,3,128 162 125 158 157
+how do you prove a language is not context free,text,semantic,glued,125,3,128 162 125 158 126
 is the language of strings of 1s whose length is a perfect square regular,math,semantic,glued,82,1,82 92 86 88 99
 what is the formal definition of a regular expression,math,semantic,glued,64,1,64 63 35 67 66
 "formally, what does it mean for a finite automaton to accept a string",math,semantic,glued,40,3,34 36 40 196 70
@@ -212,31 +212,31 @@ what is A_DFA,math,semantic,glued,194,9,70 50 48 196 51
 is the class of regular languages closed under union,text,semantic,glued,45,1,45 47 90 67 58
 "if you glue two regular languages end to end, is the result regular",text,semantic,glued,47,6,60 58 44 64 67
 can every regular expression be turned into a finite automaton,text,semantic,glued,66 67,3,70 86 66 71 196
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,semantic,glued,80,8,125 91 88 158 82
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,semantic,glued,80,7,125 91 88 158 82
 what is the formal definition of a context-free grammar,math,semantic,glued,104,1,104 102 101 103 109
 what is Chomsky normal form,math,semantic,glued,109,2,110 109 198 156 157
 what is the formal definition of a pushdown automaton,math,semantic,glued,113,1,113 35 36 114 115
-what are the conditions of the pumping lemma for context-free languages,math,semantic,glued,125,1,125 128 158 157 162
+what are the conditions of the pumping lemma for context-free languages,math,semantic,glued,125,1,125 128 158 162 157
 what is the formal definition of a Turing machine,math,semantic,glued,168,3,35 167 168 40 36
 what is the difference between a decidable language and a recognizable language,text,semantic,glued,170,3,209 181 170 206 191
 what does the Church-Turing thesis say,text,semantic,glued,183,1,183 281 245 261 3
 is A_TM decidable,math,semantic,glued,202,3,180 210 202 207 216
-what is a DFA,text,semantic,separate,35,10,48 70 54 53 57
+what is a DFA,text,semantic,separate,35,10,48 70 54 57 53
 what is the formal definition of a nondeterministic finite automaton,math,semantic,separate,53,1,53 36 70 35 113
 does every NFA have an equivalent DFA,text,semantic,separate,55,,70 48 50 54 373
 what is the formal description of the NFA N1 in Example 1.38,math,semantic,separate,54,3,53 48 54 57 373
 how is a DFA different from an NFA,text,semantic,separate,48,2,53 48 70 54 57
 what is a GNFA and why is it used,text,semantic,separate,70,1,70 71 73 74 72
-how do you decide whether a DFA accepts any strings at all,text,semantic,separate,196,1,196 48 213 214 133
+how do you decide whether a DFA accepts any strings at all,text,semantic,separate,196,1,196 48 213 78 214
 what is the type of the transition function of a finite automaton,math,semantic,separate,35,1,35 70 53 40 48
 what is the type of the transition function of an NFA,math,semantic,separate,53,1,53 57 55 48 70
 "in Example 1.38, what is the transition from state q2 on input 0",math,semantic,separate,54,,173 35 172 87 171
 "in Example 1.38, what is the transition from state q1 on input 1",math,semantic,separate,54,,173 35 119 34 43
 is it allowed for a finite automaton to have zero accept states,math,semantic,separate,36,1,36 196 35 34 38
 what is E_DFA,math,semantic,separate,196,2,48 196 56 70 54
-what are the three conditions of the pumping lemma for regular languages,math,semantic,separate,78,2,91 78 77 125 81
+what are the three conditions of the pumping lemma for regular languages,math,semantic,separate,78,2,91 78 77 125 82
 what are the regular operations,math,semantic,separate,44,1,44 64 371 63 66
-"if you combine two regular languages with AND, is the result still regular",text,semantic,separate,46,4,44 58 90 46 60
+"if you combine two regular languages with AND, is the result still regular",text,semantic,separate,46,4,44 58 90 46 65
 how do you turn a DFA into a context-free grammar,text,semantic,separate,107,1,107 106 110 121 139
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,semantic,separate,81,,90 88 91 92 93
 what is a regular language,text,semantic,separate,40,10,44 66 77 54 67
@@ -246,14 +246,14 @@ is the language of strings of 1s whose length is a perfect square regular,math,s
 what is the formal definition of a regular expression,math,semantic,separate,64,1,64 63 66 67 65
 "formally, what does it mean for a finite automaton to accept a string",math,semantic,separate,40,2,34 40 70 196 118
 what is A_DFA,math,semantic,separate,194,,70 196 48 51 50
-is the class of regular languages closed under union,text,semantic,separate,45,1,45 47 90 67 60
+is the class of regular languages closed under union,text,semantic,separate,45,1,45 47 90 67 197
 "if you glue two regular languages end to end, is the result regular",text,semantic,separate,47,6,44 58 60 67 89
 can every regular expression be turned into a finite automaton,text,semantic,separate,66 67,3,70 86 66 71 44
 is the language of strings with some number of 0s followed by the same number of 1s regular,math,semantic,separate,80,6,125 82 88 91 84
 what is the formal definition of a context-free grammar,math,semantic,separate,104,1,104 102 101 103 109
 what is Chomsky normal form,math,semantic,separate,109,3,110 198 109 157 156
 what is the formal definition of a pushdown automaton,math,semantic,separate,113,2,115 113 35 114 118
-what are the conditions of the pumping lemma for context-free languages,math,semantic,separate,125,1,125 128 158 157 162
+what are the conditions of the pumping lemma for context-free languages,math,semantic,separate,125,1,125 128 158 162 157
 what is the formal definition of a Turing machine,math,semantic,separate,168,2,167 168 176 171 185
 what is the difference between a decidable language and a recognizable language,text,semantic,separate,170,1,170 206 181 209 191
 what does the Church-Turing thesis say,text,semantic,separate,183,1,183 261 174 245 168
@@ -271,9 +271,9 @@ what is the type of the transition function of an NFA,math,semantic,expanded,53,
 "in Example 1.38, what is the transition from state q1 on input 1",math,semantic,expanded,54,,35 48 73 119 173
 is it allowed for a finite automaton to have zero accept states,math,semantic,expanded,36,1,36 34 196 35 70
 what is E_DFA,math,semantic,expanded,196,4,56 70 54 196 48
-what are the three conditions of the pumping lemma for regular languages,math,semantic,expanded,78,2,91 78 77 81 125
+what are the three conditions of the pumping lemma for regular languages,math,semantic,expanded,78,2,91 78 77 125 88
 what are the regular operations,math,semantic,expanded,44,1,44 64 58 63 66
-"if you combine two regular languages with AND, is the result still regular",text,semantic,expanded,46,8,90 67 156 93 58
+"if you combine two regular languages with AND, is the result still regular",text,semantic,expanded,46,7,90 67 156 93 58
 how do you turn a DFA into a context-free grammar,text,semantic,expanded,107,1,107 110 139 106 121
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,semantic,expanded,81,,85 88 86 99 84
 what is a regular language,text,semantic,expanded,40,,44 45 66 36 93
@@ -286,16 +286,16 @@ what is A_DFA,math,semantic,expanded,194,,196 50 55 70 51
 is the class of regular languages closed under union,text,semantic,expanded,45,1,45 67 90 47 44
 "if you glue two regular languages end to end, is the result regular",text,semantic,expanded,47,,44 58 64 67 60
 can every regular expression be turned into a finite automaton,text,semantic,expanded,66 67,5,86 69 70 71 66
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,semantic,expanded,80,9,125 91 158 88 82
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,semantic,expanded,80,8,125 91 158 88 82
 what is the formal definition of a context-free grammar,math,semantic,expanded,104,1,104 102 110 156 109
 what is Chomsky normal form,math,semantic,expanded,109,2,110 109 198 156 157
 what is the formal definition of a pushdown automaton,math,semantic,expanded,113,5,35 115 114 36 113
-what are the conditions of the pumping lemma for context-free languages,math,semantic,expanded,125,2,128 125 162 158 157
+what are the conditions of the pumping lemma for context-free languages,math,semantic,expanded,125,2,128 125 162 158 129
 what is the formal definition of a Turing machine,math,semantic,expanded,168,2,35 168 40 167 176
 what is the difference between a decidable language and a recognizable language,text,semantic,expanded,170,3,181 206 170 191 189
 what does the Church-Turing thesis say,text,semantic,expanded,183,1,183 245 281 261 165
 is A_TM decidable,math,semantic,expanded,202,2,180 202 236 207 216
-what is a DFA,text,hybrid,none,35,,55 51 107 48 196
+what is a DFA,text,hybrid,none,35,,55 51 48 107 196
 what is the formal definition of a nondeterministic finite automaton,math,hybrid,none,53,1,53 113 35 36 70
 does every NFA have an equivalent DFA,text,hybrid,none,55,8,48 67 56 51 96
 what is the formal description of the NFA N1 in Example 1.38,math,hybrid,none,54,1,54 48 53 62 67
@@ -308,11 +308,11 @@ what is the type of the transition function of an NFA,math,hybrid,none,53,1,53 4
 "in Example 1.38, what is the transition from state q1 on input 1",math,hybrid,none,54,8,87 34 173 172 119
 is it allowed for a finite automaton to have zero accept states,math,hybrid,none,36,2,35 36 34 70 196
 what is E_DFA,math,hybrid,none,196,1,196 214 48 57 210
-what are the three conditions of the pumping lemma for regular languages,math,hybrid,none,78,3,91 81 78 125 97
+what are the three conditions of the pumping lemma for regular languages,math,hybrid,none,78,2,91 78 81 125 97
 what are the regular operations,math,hybrid,none,44,1,44 63 371 45 15
 "if you combine two regular languages with AND, is the result still regular",text,hybrid,none,46,,77 44 60 90 58
 how do you turn a DFA into a context-free grammar,text,hybrid,none,107,1,107 102 106 117 111
-how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,hybrid,none,81,8,80 90 77 89 82
+how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,hybrid,none,81,8,90 80 77 89 82
 what is a regular language,text,hybrid,none,40,,77 64 66 56 90
 "if an NFA recognizes a language, is that language regular",text,hybrid,none,56,1,56 67 96 93 85
 how do you prove a language is not context free,text,hybrid,none,125,1,125 158 200 117 156
@@ -320,16 +320,16 @@ is the language of strings of 1s whose length is a perfect square regular,math,h
 what is the formal definition of a regular expression,math,hybrid,none,64,1,64 67 65 69 371
 "formally, what does it mean for a finite automaton to accept a string",math,hybrid,none,40,,34 36 35 70 38
 what is A_DFA,math,hybrid,none,194,1,194 48 210 70 202
-is the class of regular languages closed under union,text,hybrid,none,45,2,47 45 90 46 60
+is the class of regular languages closed under union,text,hybrid,none,45,2,47 45 90 46 58
 "if you glue two regular languages end to end, is the result regular",text,hybrid,none,47,4,77 44 64 47 90
-can every regular expression be turned into a finite automaton,text,hybrid,none,66 67,1,66 70 196 56 36
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,none,80,2,64 80 63 77 84
+can every regular expression be turned into a finite automaton,text,hybrid,none,66 67,1,66 70 196 36 56
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,none,80,2,64 80 77 84 63
 what is the formal definition of a context-free grammar,math,hybrid,none,104,2,102 104 103 117 109
 what is Chomsky normal form,math,hybrid,none,109,1,109 198 110 291 290
 what is the formal definition of a pushdown automaton,math,hybrid,none,113,1,113 115 117 35 118
 what are the conditions of the pumping lemma for context-free languages,math,hybrid,none,125,1,125 158 128 157 162
 what is the formal definition of a Turing machine,math,hybrid,none,168,,167 185 188 171 170
-what is the difference between a decidable language and a recognizable language,text,hybrid,none,170,2,209 170 189 271 175
+what is the difference between a decidable language and a recognizable language,text,hybrid,none,170,2,209 170 189 212 180
 what does the Church-Turing thesis say,text,hybrid,none,183,1,183 188 170 168 166
 is A_TM decidable,math,hybrid,none,202,4,216 217 210 202 223
 what is a DFA,text,hybrid,glued,35,3,53 48 35 36 113
@@ -345,7 +345,7 @@ what is the type of the transition function of an NFA,math,hybrid,glued,53,1,53 
 "in Example 1.38, what is the transition from state q1 on input 1",math,hybrid,glued,54,,48 37 173 34 87
 is it allowed for a finite automaton to have zero accept states,math,hybrid,glued,36,2,35 36 34 38 70
 what is E_DFA,math,hybrid,glued,196,1,196 56 48 55 93
-what are the three conditions of the pumping lemma for regular languages,math,hybrid,glued,78,5,91 77 81 125 78
+what are the three conditions of the pumping lemma for regular languages,math,hybrid,glued,78,5,91 77 125 81 78
 what are the regular operations,math,hybrid,glued,44,1,44 64 371 58 65
 "if you combine two regular languages with AND, is the result still regular",text,hybrid,glued,46,2,90 46 58 77 60
 how do you turn a DFA into a context-free grammar,text,hybrid,glued,107,1,107 139 106 117 121
@@ -369,10 +369,10 @@ what is the formal definition of a Turing machine,math,hybrid,glued,168,,167 35 
 what is the difference between a decidable language and a recognizable language,text,hybrid,glued,170,2,209 170 180 189 271
 what does the Church-Turing thesis say,text,hybrid,glued,183,1,183 281 261 176 193
 is A_TM decidable,math,hybrid,glued,202,2,210 202 216 209 170
-what is a DFA,text,hybrid,separate,35,,48 196 55 70 53
+what is a DFA,text,hybrid,separate,35,,48 196 55 70 54
 what is the formal definition of a nondeterministic finite automaton,math,hybrid,separate,53,1,53 35 36 113 40
 does every NFA have an equivalent DFA,text,hybrid,separate,55,4,48 56 70 55 50
-what is the formal description of the NFA N1 in Example 1.38,math,hybrid,separate,54,3,53 48 54 373 57
+what is the formal description of the NFA N1 in Example 1.38,math,hybrid,separate,54,3,53 48 54 57 59
 how is a DFA different from an NFA,text,hybrid,separate,48,1,48 55 53 56 70
 what is a GNFA and why is it used,text,hybrid,separate,70,1,70 71 73 72 74
 how do you decide whether a DFA accepts any strings at all,text,hybrid,separate,196,1,196 213 48 194 260
@@ -382,28 +382,28 @@ what is the type of the transition function of an NFA,math,hybrid,separate,53,1,
 "in Example 1.38, what is the transition from state q1 on input 1",math,hybrid,separate,54,,173 34 119 37 48
 is it allowed for a finite automaton to have zero accept states,math,hybrid,separate,36,1,36 35 34 70 38
 what is E_DFA,math,hybrid,separate,196,1,196 48 56 214 70
-what are the three conditions of the pumping lemma for regular languages,math,hybrid,separate,78,5,91 81 125 77 78
+what are the three conditions of the pumping lemma for regular languages,math,hybrid,separate,78,4,91 81 125 78 77
 what are the regular operations,math,hybrid,separate,44,1,44 371 64 58 45
-"if you combine two regular languages with AND, is the result still regular",text,hybrid,separate,46,5,90 60 58 77 46
+"if you combine two regular languages with AND, is the result still regular",text,hybrid,separate,46,5,90 58 77 60 46
 how do you turn a DFA into a context-free grammar,text,hybrid,separate,107,1,107 106 139 102 121
-how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,hybrid,separate,81,8,90 80 77 97 88
+how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,hybrid,separate,81,,90 80 88 77 97
 what is a regular language,text,hybrid,separate,40,,66 77 56 64 44
-"if an NFA recognizes a language, is that language regular",text,hybrid,separate,56,1,56 67 93 70 96
-how do you prove a language is not context free,text,hybrid,separate,125,1,125 158 157 128 117
+"if an NFA recognizes a language, is that language regular",text,hybrid,separate,56,1,56 67 93 70 196
+how do you prove a language is not context free,text,hybrid,separate,125,1,125 158 128 117 162
 is the language of strings of 1s whose length is a perfect square regular,math,hybrid,separate,82,1,82 64 91 92 99
 what is the formal definition of a regular expression,math,hybrid,separate,64,1,64 67 65 69 63
 "formally, what does it mean for a finite automaton to accept a string",math,hybrid,separate,40,5,34 36 35 38 40
 what is A_DFA,math,hybrid,separate,194,1,194 48 196 70 51
-is the class of regular languages closed under union,text,hybrid,separate,45,2,90 45 47 58 60
+is the class of regular languages closed under union,text,hybrid,separate,45,2,90 45 58 47 60
 "if you glue two regular languages end to end, is the result regular",text,hybrid,separate,47,6,44 64 90 60 58
 can every regular expression be turned into a finite automaton,text,hybrid,separate,66 67,1,66 70 196 73 69
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,separate,80,1,80 77 82 88 125
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,separate,80,1,80 77 88 82 125
 what is the formal definition of a context-free grammar,math,hybrid,separate,104,2,102 104 103 109 117
 what is Chomsky normal form,math,hybrid,separate,109,1,109 198 110 291 156
 what is the formal definition of a pushdown automaton,math,hybrid,separate,113,1,113 35 115 130 117
 what are the conditions of the pumping lemma for context-free languages,math,hybrid,separate,125,1,125 128 158 162 157
 what is the formal definition of a Turing machine,math,hybrid,separate,168,5,167 185 40 171 168
-what is the difference between a decidable language and a recognizable language,text,hybrid,separate,170,2,209 170 189 180 271
+what is the difference between a decidable language and a recognizable language,text,hybrid,separate,170,2,209 170 189 180 212
 what does the Church-Turing thesis say,text,hybrid,separate,183,1,183 168 261 176 178
 is A_TM decidable,math,hybrid,separate,202,2,216 202 209 210 207
 what is a DFA,text,hybrid,expanded,35,3,53 36 35 40 48
@@ -419,14 +419,14 @@ what is the type of the transition function of an NFA,math,hybrid,expanded,53,1,
 "in Example 1.38, what is the transition from state q1 on input 1",math,hybrid,expanded,54,,48 37 73 34 173
 is it allowed for a finite automaton to have zero accept states,math,hybrid,expanded,36,1,36 34 35 38 70
 what is E_DFA,math,hybrid,expanded,196,2,56 196 48 93 86
-what are the three conditions of the pumping lemma for regular languages,math,hybrid,expanded,78,8,77 91 125 81 88
+what are the three conditions of the pumping lemma for regular languages,math,hybrid,expanded,78,7,77 91 125 81 88
 what are the regular operations,math,hybrid,expanded,44,1,44 64 58 371 65
-"if you combine two regular languages with AND, is the result still regular",text,hybrid,expanded,46,3,90 58 46 60 81
+"if you combine two regular languages with AND, is the result still regular",text,hybrid,expanded,46,3,90 58 46 81 93
 how do you turn a DFA into a context-free grammar,text,hybrid,expanded,107,2,139 107 121 106 156
 how can closure properties show that strings with equal numbers of 0s and 1s are not regular,text,hybrid,expanded,81,,99 93 88 91 90
 what is a regular language,text,hybrid,expanded,40,8,66 93 45 196 47
 "if an NFA recognizes a language, is that language regular",text,hybrid,expanded,56,1,56 70 196 86 333
-how do you prove a language is not context free,text,hybrid,expanded,125,1,125 128 158 162 157
+how do you prove a language is not context free,text,hybrid,expanded,125,1,125 128 158 162 129
 is the language of strings of 1s whose length is a perfect square regular,math,hybrid,expanded,82,1,82 70 196 66 73
 what is the formal definition of a regular expression,math,hybrid,expanded,64,1,64 65 67 63 69
 "formally, what does it mean for a finite automaton to accept a string",math,hybrid,expanded,40,1,40 36 34 38 35
@@ -434,7 +434,7 @@ what is A_DFA,math,hybrid,expanded,194,4,55 196 48 194 56
 is the class of regular languages closed under union,text,hybrid,expanded,45,4,90 58 44 45 67
 "if you glue two regular languages end to end, is the result regular",text,hybrid,expanded,47,,44 58 64 60 371
 can every regular expression be turned into a finite automaton,text,hybrid,expanded,66 67,2,70 66 73 196 69
-is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,expanded,80,3,125 158 80 82 88
+is the language of strings with some number of 0s followed by the same number of 1s regular,math,hybrid,expanded,80,3,125 158 80 88 82
 what is the formal definition of a context-free grammar,math,hybrid,expanded,104,1,104 102 109 156 103
 what is Chomsky normal form,math,hybrid,expanded,109,1,109 198 156 110 291
 what is the formal definition of a pushdown automaton,math,hybrid,expanded,113,2,35 113 115 36 130

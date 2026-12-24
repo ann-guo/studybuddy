@@ -25,9 +25,9 @@ from sentence_transformers import SentenceTransformer
 # ---- Settings you can experiment with later (great for your README) ----
 CHUNK_WORDS = 200      # how many words per chunk
 OVERLAP_WORDS = 40     # words shared between neighboring chunks
-EMBED_MODEL = "all-MiniLM-L6-v2"   # small, fast, runs fine on an 8 GB Mac
-DB_DIR = "chroma_db"
-COLLECTION = "textbook"
+# The embedding model is set in config.py (or EMBED_MODEL=... on the command line).
+from config import DB_DIR, EMBED_MODEL, collection_name
+COLLECTION = collection_name()
 CHUNKS_FILE = Path("data/chunks.jsonl")    # saved copy, reused for BM25 in step 2
 INFO_FILE = Path("data/index_info.json")   # remembers which PDF was indexed (for page images later)
 
@@ -228,7 +228,8 @@ def main():
             metadatas=[{"page": c["page"]} for c in batch],
             embeddings=embeddings[i:i + BATCH].tolist(),
         )
-    print(f"Done. {collection.count()} chunks stored in ./{DB_DIR}")
+    print(f"Done. {collection.count()} chunks stored in ./{DB_DIR} "
+          f"(collection {COLLECTION}, model {EMBED_MODEL})")
 
 
 if __name__ == "__main__":

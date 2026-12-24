@@ -39,7 +39,12 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 
 # How much text the local model can read at once, in tokens (~0.75 words each).
 # Ollama's default can be small enough to silently cut off our textbook excerpts.
-CONTEXT_TOKENS = 8192
+# 4096 fits our prompts (~1,500 tokens for 4 chunks; up to ~3,000 for the agent's
+# 6 pages); a bigger window reserves memory, which slows down an 8 GB Mac.
+CONTEXT_TOKENS = 4096
+
+# How long Ollama keeps the model in memory after a request (default is 5 minutes).
+KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE", "2m")
 
 # Seconds to wait before each retry when Gemini is busy (then give up).
 RETRY_WAITS = [2, 5, 10, 20]
@@ -73,13 +78,16 @@ def _error_detail(http_error):
 
 # ---------------- Ollama (local) ----------------
 
-def _ollama(prompt, system, temperature):
+def _ollama(prompt, system, temperature, json_mode=False):
     messages = ([{"role": "system", "content": system}] if system else []) + \
                [{"role": "user", "content": prompt}]
     payload = {
         "model": OLLAMA_MODEL, "messages": messages, "stream": False,
+        "keep_alive": KEEP_ALIVE,
         "options": {"temperature": temperature, "num_ctx": CONTEXT_TOKENS},
     }
+    if json_mode:
+        payload["format"] = "json"   # Ollama then only produces valid JSON
     try:
         data = _post_json(OLLAMA_URL, payload)
     except urllib.error.HTTPError as e:
@@ -94,20 +102,26 @@ def _ollama(prompt, system, temperature):
 
 # ---------------- Gemini (cloud) ----------------
 
-def _gemini(prompt, system, temperature):
+def _gemini(prompt, system, temperature, json_mode=False, schema=None):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing from your .env file.")
 
+    config = {"temperature": temperature}
+    if json_mode:
+        config["responseMimeType"] = "application/json"   # reply must be valid JSON
+        if schema:
+            config["responseSchema"] = schema               # ...with exactly these fields
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature},
+        "generationConfig": config,
     }
     if system:
         payload["systemInstruction"] = {"parts": [{"text": system}]}
 
     # 429 (too many requests) and 503 (servers busy) are temporary:
     # wait a bit and try again, waiting longer each time ("exponential backoff").
+    data = None
     for attempt, wait in enumerate(RETRY_WAITS + [None], start=1):
         try:
             data = _post_json(GEMINI_URL.format(model=GEMINI_MODEL), payload,
@@ -120,9 +134,17 @@ def _gemini(prompt, system, temperature):
                       f"(attempt {attempt}/{len(RETRY_WAITS) + 1})...", file=sys.stderr)
                 time.sleep(wait)
                 continue
+            if e.code == 400 and schema and "responseSchema" in config:
+                # Some models reject a schema format; the prompt also describes the
+                # JSON shape, so drop the schema and try once more.
+                del config["responseSchema"]
+                continue
             raise RuntimeError(f"Gemini error {e.code}: {detail}") from e
         except urllib.error.URLError as e:
             raise RuntimeError(f"Can't reach Gemini: {e.reason}") from e
+
+    if data is None:
+        raise RuntimeError("Gemini gave no response after several tries.")
 
     # A reply is a list of "parts". Newer models may include "thought" parts
     # (their internal reasoning); we keep only the actual answer text.
@@ -136,13 +158,40 @@ def _gemini(prompt, system, temperature):
     return text.strip()
 
 
-def generate(prompt, system=None, temperature=0.2):
+def generate(prompt, system=None, temperature=0.2, json_mode=False, schema=None):
     """Send one prompt, get the model's reply as a string."""
     if PROVIDER == "ollama":
-        return _ollama(prompt, system, temperature)
+        return _ollama(prompt, system, temperature, json_mode)
     if PROVIDER == "gemini":
-        return _gemini(prompt, system, temperature)
+        return _gemini(prompt, system, temperature, json_mode, schema)
     raise RuntimeError(f"Unknown LLM_PROVIDER '{PROVIDER}'. Use 'ollama' or 'gemini'.")
+
+
+def parse_json(text):
+    """Parse a JSON reply, tolerating a ```json ... ``` wrapper some models add."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        text = text[text.find("\n") + 1:] if "\n" in text else text
+        text = text.rsplit("```", 1)[0]
+    start = min([i for i in (text.find("{"), text.find("[")) if i >= 0], default=0)
+    return json.loads(text[start:])
+
+
+def generate_json(prompt, system=None, temperature=0.0, schema=None, tries=2):
+    """
+    Like generate(), but the reply must be JSON; returns the parsed object.
+    Models occasionally return broken JSON, so try again once before giving up.
+    """
+    last_error = None
+    for _ in range(tries):
+        reply = generate(prompt, system=system, temperature=temperature,
+                         json_mode=True, schema=schema)
+        try:
+            return parse_json(reply)
+        except ValueError as e:
+            last_error = e
+    raise RuntimeError(f"Model didn't return valid JSON: {last_error}")
 
 
 if __name__ == "__main__":
